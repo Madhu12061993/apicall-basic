@@ -1,25 +1,31 @@
-import React from 'react';
+import React, { useState } from 'react';
 import logo from './logo.svg';
 import './App.css';
 
 function App() {
+const [posts , setposts] = useState([]);
+
+  const makeAPICall = async() => {
+    const url = 'https://jsonplaceholder.typicode.com/posts';
+    const respnse = await fetch(url);
+    const body = await respnse.json();
+setposts( body);
+  }
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+      <h1>MADHUBALA</h1>
+      <button onClick={makeAPICall}>Make API Call</button>
+{
+  posts.map((post) => {
+    return (
+      <div key={post['id']}>
+        <h3>{post['id']}</h3>
+        <h3>{post['title']}</h3>
+      </div>
+    )
+  })
+}
+      </div>
   );
 }
 
